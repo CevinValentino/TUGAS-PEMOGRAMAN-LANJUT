@@ -1,0 +1,20 @@
+D:\Tugas pak BAHRUL\KalkulatorGeometri\bin\Debug\KalkulatorGeometri.exe.config
+D:\Tugas pak BAHRUL\KalkulatorGeometri\bin\Debug\KalkulatorGeometri.exe
+D:\Tugas pak BAHRUL\KalkulatorGeometri\bin\Debug\KalkulatorGeometri.pdb
+D:\Tugas pak BAHRUL\KalkulatorGeometri\obj\Debug\KalkulatorGeometri.csproj.AssemblyReference.cache
+D:\Tugas pak BAHRUL\KalkulatorGeometri\obj\Debug\KalkulatorGeometri.Form1.resources
+D:\Tugas pak BAHRUL\KalkulatorGeometri\obj\Debug\KalkulatorGeometri.Properties.Resources.resources
+D:\Tugas pak BAHRUL\KalkulatorGeometri\obj\Debug\KalkulatorGeometri.csproj.GenerateResource.cache
+D:\Tugas pak BAHRUL\KalkulatorGeometri\obj\Debug\KalkulatorGeometri.csproj.CoreCompileInputs.cache
+D:\Tugas pak BAHRUL\KalkulatorGeometri\obj\Debug\KalkulatorGeometri.exe
+D:\Tugas pak BAHRUL\KalkulatorGeometri\obj\Debug\KalkulatorGeometri.pdb
+C:\Users\cevin\Downloads\DATA (D)-20260703T152535Z-3-001\DATA (D)\Tugas pak BAHRUL\KalkulatorGeometri\bin\Debug\KalkulatorGeometri.exe.config
+C:\Users\cevin\Downloads\DATA (D)-20260703T152535Z-3-001\DATA (D)\Tugas pak BAHRUL\KalkulatorGeometri\bin\Debug\KalkulatorGeometri.exe
+C:\Users\cevin\Downloads\DATA (D)-20260703T152535Z-3-001\DATA (D)\Tugas pak BAHRUL\KalkulatorGeometri\bin\Debug\KalkulatorGeometri.pdb
+C:\Users\cevin\Downloads\DATA (D)-20260703T152535Z-3-001\DATA (D)\Tugas pak BAHRUL\KalkulatorGeometri\obj\Debug\KalkulatorGeometri.csproj.AssemblyReference.cache
+C:\Users\cevin\Downloads\DATA (D)-20260703T152535Z-3-001\DATA (D)\Tugas pak BAHRUL\KalkulatorGeometri\obj\Debug\KalkulatorGeometri.Form1.resources
+C:\Users\cevin\Downloads\DATA (D)-20260703T152535Z-3-001\DATA (D)\Tugas pak BAHRUL\KalkulatorGeometri\obj\Debug\KalkulatorGeometri.Properties.Resources.resources
+C:\Users\cevin\Downloads\DATA (D)-20260703T152535Z-3-001\DATA (D)\Tugas pak BAHRUL\KalkulatorGeometri\obj\Debug\KalkulatorGeometri.csproj.GenerateResource.cache
+C:\Users\cevin\Downloads\DATA (D)-20260703T152535Z-3-001\DATA (D)\Tugas pak BAHRUL\KalkulatorGeometri\obj\Debug\KalkulatorGeometri.csproj.CoreCompileInputs.cache
+C:\Users\cevin\Downloads\DATA (D)-20260703T152535Z-3-001\DATA (D)\Tugas pak BAHRUL\KalkulatorGeometri\obj\Debug\KalkulatorGeometri.exe
+C:\Users\cevin\Downloads\DATA (D)-20260703T152535Z-3-001\DATA (D)\Tugas pak BAHRUL\KalkulatorGeometri\obj\Debug\KalkulatorGeometri.pdb

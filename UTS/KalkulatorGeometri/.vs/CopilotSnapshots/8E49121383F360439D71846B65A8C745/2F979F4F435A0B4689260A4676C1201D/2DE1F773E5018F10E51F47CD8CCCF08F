@@ -1,0 +1,56 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+
+namespace KalkulatorGeometri
+{
+    public partial class Form1 : Form
+    {
+        public Form1()
+        {
+            InitializeComponent();
+        }
+
+        private void Form1_Load(object sender, EventArgs e)
+        {
+
+        }
+
+        // Event handler stubs referenced by Form1.Designer.cs
+        private void CboBangun_Changed(object sender, EventArgs e)
+        {
+            // Intentionally left blank - implement logic as needed
+        }
+
+        private void BtnHitung_Click(object sender, EventArgs e)
+        {
+            // Intentionally left blank - implement logic as needed
+        }
+
+        private void BtnBersihkan_Click(object sender, EventArgs e)
+        {
+            // Intentionally left blank - implement logic as needed
+        }
+
+        private void CardRiwayat_Resize(object sender, EventArgs e)
+        {
+            // Intentionally left blank - implement logic as needed
+        }
+
+        private void CboSort_Changed(object sender, EventArgs e)
+        {
+            // Intentionally left blank - implement logic as needed
+        }
+
+        private void BtnHapusRiwayat_Click(object sender, EventArgs e)
+        {
+            // Intentionally left blank - implement logic as needed
+        }
+    }
+}
