@@ -1,0 +1,93 @@
+C:\Users\cevin\source\repos\GeometriApp\GeometriApp\obj\Debug\GeometriApp.csproj.AssemblyReference.cache
+C:\Users\cevin\source\repos\GeometriApp\GeometriApp\obj\Debug\GeometriApp.Form1.resources
+C:\Users\cevin\source\repos\GeometriApp\GeometriApp\obj\Debug\GeometriApp.Properties.Resources.resources
+C:\Users\cevin\source\repos\GeometriApp\GeometriApp\obj\Debug\GeometriApp.csproj.GenerateResource.cache
+C:\Users\cevin\source\repos\GeometriApp\GeometriApp\obj\Debug\GeometriApp.csproj.CoreCompileInputs.cache
+C:\Users\cevin\source\repos\GeometriApp\GeometriApp\bin\Debug\GeometriApp.exe.config
+C:\Users\cevin\source\repos\GeometriApp\GeometriApp\bin\Debug\GeometriApp.exe
+C:\Users\cevin\source\repos\GeometriApp\GeometriApp\bin\Debug\GeometriApp.pdb
+C:\Users\cevin\source\repos\GeometriApp\GeometriApp\bin\Debug\Microsoft.Bcl.AsyncInterfaces.dll
+C:\Users\cevin\source\repos\GeometriApp\GeometriApp\bin\Debug\Microsoft.Extensions.DependencyInjection.Abstractions.dll
+C:\Users\cevin\source\repos\GeometriApp\GeometriApp\bin\Debug\Microsoft.Extensions.Logging.Abstractions.dll
+C:\Users\cevin\source\repos\GeometriApp\GeometriApp\bin\Debug\MySqlConnector.dll
+C:\Users\cevin\source\repos\GeometriApp\GeometriApp\bin\Debug\System.Buffers.dll
+C:\Users\cevin\source\repos\GeometriApp\GeometriApp\bin\Debug\System.Diagnostics.DiagnosticSource.dll
+C:\Users\cevin\source\repos\GeometriApp\GeometriApp\bin\Debug\System.Memory.dll
+C:\Users\cevin\source\repos\GeometriApp\GeometriApp\bin\Debug\System.Numerics.Vectors.dll
+C:\Users\cevin\source\repos\GeometriApp\GeometriApp\bin\Debug\System.Runtime.CompilerServices.Unsafe.dll
+C:\Users\cevin\source\repos\GeometriApp\GeometriApp\bin\Debug\System.Threading.Tasks.Extensions.dll
+C:\Users\cevin\source\repos\GeometriApp\GeometriApp\bin\Debug\Microsoft.Bcl.AsyncInterfaces.xml
+C:\Users\cevin\source\repos\GeometriApp\GeometriApp\bin\Debug\Microsoft.Extensions.DependencyInjection.Abstractions.xml
+C:\Users\cevin\source\repos\GeometriApp\GeometriApp\bin\Debug\Microsoft.Extensions.Logging.Abstractions.xml
+C:\Users\cevin\source\repos\GeometriApp\GeometriApp\bin\Debug\MySqlConnector.xml
+C:\Users\cevin\source\repos\GeometriApp\GeometriApp\bin\Debug\System.Buffers.xml
+C:\Users\cevin\source\repos\GeometriApp\GeometriApp\bin\Debug\System.Diagnostics.DiagnosticSource.xml
+C:\Users\cevin\source\repos\GeometriApp\GeometriApp\bin\Debug\System.Memory.xml
+C:\Users\cevin\source\repos\GeometriApp\GeometriApp\bin\Debug\System.Numerics.Vectors.xml
+C:\Users\cevin\source\repos\GeometriApp\GeometriApp\bin\Debug\System.Runtime.CompilerServices.Unsafe.xml
+C:\Users\cevin\source\repos\GeometriApp\GeometriApp\bin\Debug\System.Threading.Tasks.Extensions.xml
+C:\Users\cevin\source\repos\GeometriApp\GeometriApp\obj\Debug\Geometri.B2A04D5F.Up2Date
+C:\Users\cevin\source\repos\GeometriApp\GeometriApp\obj\Debug\GeometriApp.exe
+C:\Users\cevin\source\repos\GeometriApp\GeometriApp\obj\Debug\GeometriApp.pdb
+C:\Users\cevin\Downloads\source\repos\Tugas UAS\GeometriApp\bin\Debug\GeometriApp.exe.config
+C:\Users\cevin\Downloads\source\repos\Tugas UAS\GeometriApp\bin\Debug\GeometriApp.exe
+C:\Users\cevin\Downloads\source\repos\Tugas UAS\GeometriApp\bin\Debug\GeometriApp.pdb
+C:\Users\cevin\Downloads\source\repos\Tugas UAS\GeometriApp\bin\Debug\Microsoft.Bcl.AsyncInterfaces.dll
+C:\Users\cevin\Downloads\source\repos\Tugas UAS\GeometriApp\bin\Debug\Microsoft.Extensions.DependencyInjection.Abstractions.dll
+C:\Users\cevin\Downloads\source\repos\Tugas UAS\GeometriApp\bin\Debug\Microsoft.Extensions.Logging.Abstractions.dll
+C:\Users\cevin\Downloads\source\repos\Tugas UAS\GeometriApp\bin\Debug\MySqlConnector.dll
+C:\Users\cevin\Downloads\source\repos\Tugas UAS\GeometriApp\bin\Debug\System.Buffers.dll
+C:\Users\cevin\Downloads\source\repos\Tugas UAS\GeometriApp\bin\Debug\System.Diagnostics.DiagnosticSource.dll
+C:\Users\cevin\Downloads\source\repos\Tugas UAS\GeometriApp\bin\Debug\System.Memory.dll
+C:\Users\cevin\Downloads\source\repos\Tugas UAS\GeometriApp\bin\Debug\System.Numerics.Vectors.dll
+C:\Users\cevin\Downloads\source\repos\Tugas UAS\GeometriApp\bin\Debug\System.Runtime.CompilerServices.Unsafe.dll
+C:\Users\cevin\Downloads\source\repos\Tugas UAS\GeometriApp\bin\Debug\System.Threading.Tasks.Extensions.dll
+C:\Users\cevin\Downloads\source\repos\Tugas UAS\GeometriApp\bin\Debug\Microsoft.Bcl.AsyncInterfaces.xml
+C:\Users\cevin\Downloads\source\repos\Tugas UAS\GeometriApp\bin\Debug\Microsoft.Extensions.DependencyInjection.Abstractions.xml
+C:\Users\cevin\Downloads\source\repos\Tugas UAS\GeometriApp\bin\Debug\Microsoft.Extensions.Logging.Abstractions.xml
+C:\Users\cevin\Downloads\source\repos\Tugas UAS\GeometriApp\bin\Debug\MySqlConnector.xml
+C:\Users\cevin\Downloads\source\repos\Tugas UAS\GeometriApp\bin\Debug\System.Buffers.xml
+C:\Users\cevin\Downloads\source\repos\Tugas UAS\GeometriApp\bin\Debug\System.Diagnostics.DiagnosticSource.xml
+C:\Users\cevin\Downloads\source\repos\Tugas UAS\GeometriApp\bin\Debug\System.Memory.xml
+C:\Users\cevin\Downloads\source\repos\Tugas UAS\GeometriApp\bin\Debug\System.Numerics.Vectors.xml
+C:\Users\cevin\Downloads\source\repos\Tugas UAS\GeometriApp\bin\Debug\System.Runtime.CompilerServices.Unsafe.xml
+C:\Users\cevin\Downloads\source\repos\Tugas UAS\GeometriApp\bin\Debug\System.Threading.Tasks.Extensions.xml
+C:\Users\cevin\Downloads\source\repos\Tugas UAS\GeometriApp\obj\Debug\GeometriApp.csproj.AssemblyReference.cache
+C:\Users\cevin\Downloads\source\repos\Tugas UAS\GeometriApp\obj\Debug\GeometriApp.Form1.resources
+C:\Users\cevin\Downloads\source\repos\Tugas UAS\GeometriApp\obj\Debug\GeometriApp.Properties.Resources.resources
+C:\Users\cevin\Downloads\source\repos\Tugas UAS\GeometriApp\obj\Debug\GeometriApp.csproj.GenerateResource.cache
+C:\Users\cevin\Downloads\source\repos\Tugas UAS\GeometriApp\obj\Debug\GeometriApp.csproj.CoreCompileInputs.cache
+C:\Users\cevin\Downloads\source\repos\Tugas UAS\GeometriApp\obj\Debug\Geometri.B2A04D5F.Up2Date
+C:\Users\cevin\Downloads\source\repos\Tugas UAS\GeometriApp\obj\Debug\GeometriApp.exe
+C:\Users\cevin\Downloads\source\repos\Tugas UAS\GeometriApp\obj\Debug\GeometriApp.pdb
+C:\Users\bajen\Downloads\BAH\Tugas UAS\Tugas UAS\Tugas UAS\GeometriApp\bin\Debug\GeometriApp.exe.config
+C:\Users\bajen\Downloads\BAH\Tugas UAS\Tugas UAS\Tugas UAS\GeometriApp\bin\Debug\GeometriApp.exe
+C:\Users\bajen\Downloads\BAH\Tugas UAS\Tugas UAS\Tugas UAS\GeometriApp\bin\Debug\GeometriApp.pdb
+C:\Users\bajen\Downloads\BAH\Tugas UAS\Tugas UAS\Tugas UAS\GeometriApp\bin\Debug\Microsoft.Bcl.AsyncInterfaces.dll
+C:\Users\bajen\Downloads\BAH\Tugas UAS\Tugas UAS\Tugas UAS\GeometriApp\bin\Debug\Microsoft.Extensions.DependencyInjection.Abstractions.dll
+C:\Users\bajen\Downloads\BAH\Tugas UAS\Tugas UAS\Tugas UAS\GeometriApp\bin\Debug\Microsoft.Extensions.Logging.Abstractions.dll
+C:\Users\bajen\Downloads\BAH\Tugas UAS\Tugas UAS\Tugas UAS\GeometriApp\bin\Debug\MySqlConnector.dll
+C:\Users\bajen\Downloads\BAH\Tugas UAS\Tugas UAS\Tugas UAS\GeometriApp\bin\Debug\System.Buffers.dll
+C:\Users\bajen\Downloads\BAH\Tugas UAS\Tugas UAS\Tugas UAS\GeometriApp\bin\Debug\System.Diagnostics.DiagnosticSource.dll
+C:\Users\bajen\Downloads\BAH\Tugas UAS\Tugas UAS\Tugas UAS\GeometriApp\bin\Debug\System.Memory.dll
+C:\Users\bajen\Downloads\BAH\Tugas UAS\Tugas UAS\Tugas UAS\GeometriApp\bin\Debug\System.Numerics.Vectors.dll
+C:\Users\bajen\Downloads\BAH\Tugas UAS\Tugas UAS\Tugas UAS\GeometriApp\bin\Debug\System.Runtime.CompilerServices.Unsafe.dll
+C:\Users\bajen\Downloads\BAH\Tugas UAS\Tugas UAS\Tugas UAS\GeometriApp\bin\Debug\System.Threading.Tasks.Extensions.dll
+C:\Users\bajen\Downloads\BAH\Tugas UAS\Tugas UAS\Tugas UAS\GeometriApp\bin\Debug\Microsoft.Bcl.AsyncInterfaces.xml
+C:\Users\bajen\Downloads\BAH\Tugas UAS\Tugas UAS\Tugas UAS\GeometriApp\bin\Debug\Microsoft.Extensions.DependencyInjection.Abstractions.xml
+C:\Users\bajen\Downloads\BAH\Tugas UAS\Tugas UAS\Tugas UAS\GeometriApp\bin\Debug\Microsoft.Extensions.Logging.Abstractions.xml
+C:\Users\bajen\Downloads\BAH\Tugas UAS\Tugas UAS\Tugas UAS\GeometriApp\bin\Debug\MySqlConnector.xml
+C:\Users\bajen\Downloads\BAH\Tugas UAS\Tugas UAS\Tugas UAS\GeometriApp\bin\Debug\System.Buffers.xml
+C:\Users\bajen\Downloads\BAH\Tugas UAS\Tugas UAS\Tugas UAS\GeometriApp\bin\Debug\System.Diagnostics.DiagnosticSource.xml
+C:\Users\bajen\Downloads\BAH\Tugas UAS\Tugas UAS\Tugas UAS\GeometriApp\bin\Debug\System.Memory.xml
+C:\Users\bajen\Downloads\BAH\Tugas UAS\Tugas UAS\Tugas UAS\GeometriApp\bin\Debug\System.Numerics.Vectors.xml
+C:\Users\bajen\Downloads\BAH\Tugas UAS\Tugas UAS\Tugas UAS\GeometriApp\bin\Debug\System.Runtime.CompilerServices.Unsafe.xml
+C:\Users\bajen\Downloads\BAH\Tugas UAS\Tugas UAS\Tugas UAS\GeometriApp\bin\Debug\System.Threading.Tasks.Extensions.xml
+C:\Users\bajen\Downloads\BAH\Tugas UAS\Tugas UAS\Tugas UAS\GeometriApp\obj\Debug\GeometriApp.csproj.AssemblyReference.cache
+C:\Users\bajen\Downloads\BAH\Tugas UAS\Tugas UAS\Tugas UAS\GeometriApp\obj\Debug\GeometriApp.Form1.resources
+C:\Users\bajen\Downloads\BAH\Tugas UAS\Tugas UAS\Tugas UAS\GeometriApp\obj\Debug\GeometriApp.Properties.Resources.resources
+C:\Users\bajen\Downloads\BAH\Tugas UAS\Tugas UAS\Tugas UAS\GeometriApp\obj\Debug\GeometriApp.csproj.GenerateResource.cache
+C:\Users\bajen\Downloads\BAH\Tugas UAS\Tugas UAS\Tugas UAS\GeometriApp\obj\Debug\GeometriApp.csproj.CoreCompileInputs.cache
+C:\Users\bajen\Downloads\BAH\Tugas UAS\Tugas UAS\Tugas UAS\GeometriApp\obj\Debug\Geometri.B2A04D5F.Up2Date
+C:\Users\bajen\Downloads\BAH\Tugas UAS\Tugas UAS\Tugas UAS\GeometriApp\obj\Debug\GeometriApp.exe
+C:\Users\bajen\Downloads\BAH\Tugas UAS\Tugas UAS\Tugas UAS\GeometriApp\obj\Debug\GeometriApp.pdb

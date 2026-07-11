@@ -1,0 +1,678 @@
+﻿using System;
+using System.Data;
+using System.Windows.Forms;
+using MySqlConnector;
+namespace GeometriApp
+{
+    public partial class Form1 : Form
+    {
+        string connStr = "server=localhost;database=geometri;uid=root;pwd=;";
+        MySqlConnection conn;
+
+        int idBangun = 0;
+        int currentPage = 1;
+        int pageSize = 5;
+
+        public Form1()
+        {
+            InitializeComponent();
+
+            conn = new MySqlConnection(connStr);
+
+            btnTambah.Click += btnTambah_Click;
+            btnEdit.Click += btnEdit_Click;
+            btnHapus.Click += btnHapus_Click;
+            btnReset.Click += btnReset_Click;
+            btnCari.Click += btnCari_Click;
+            btnRefresh.Click += btnRefresh_Click;
+            btnSortNama.Click += btnSortNama_Click;
+            btnSortLuas.Click += btnSortLuas_Click;
+            btnPrev.Click += btnPrev_Click;
+            btnNext.Click += btnNext_Click;
+            txtSisi.KeyPress += HanyaAngka;
+            txtPanjang.KeyPress += HanyaAngka;
+            txtLebar.KeyPress += HanyaAngka;
+            txtJari.KeyPress += HanyaAngka;
+            txtSisi.TextChanged += (s, e) => HitungOtomatis();
+            txtPanjang.TextChanged += (s, e) => HitungOtomatis();
+            txtLebar.TextChanged += (s, e) => HitungOtomatis();
+            txtJari.TextChanged += (s, e) => HitungOtomatis();
+            dgvBangun.CellClick += dgvBangun_CellClick;
+
+            cbFilter.SelectedIndexChanged += cbFilter_SelectedIndexChanged;
+            cbPageSize.SelectedIndexChanged += cbPageSize_SelectedIndexChanged;
+        }
+
+        private void Form1_Load(object sender, EventArgs e)
+        {
+            cmbTipe.Items.Add("Persegi");
+            cmbTipe.Items.Add("Persegi Panjang");
+            cmbTipe.Items.Add("Lingkaran");
+
+            cbFilter.Items.Add("Semua");
+            cbFilter.Items.Add("Persegi");
+            cbFilter.Items.Add("Persegi Panjang");
+            cbFilter.Items.Add("Lingkaran");
+
+            cbFilter.SelectedIndex = 0;
+
+            cbPageSize.Items.Add("5");
+            cbPageSize.Items.Add("10");
+            cbPageSize.Items.Add("15");
+            cbPageSize.Items.Add("20");
+            cbPageSize.Items.Add("Semua");
+
+            cbPageSize.SelectedIndex = 0;
+
+            lblHalaman.Text = "Halaman 1";
+            this.Text = "Aplikasi Geometri";
+            this.FormBorderStyle = FormBorderStyle.FixedSingle;
+            this.MaximizeBox = false;
+
+            LoadData();
+        }
+
+        private void LoadData()
+        {
+            try
+            {
+                if (conn.State == ConnectionState.Closed)
+                    conn.Open();
+
+                int offset = (currentPage - 1) * pageSize;
+
+                string sql = @"SELECT *
+                       FROM bangun_geometri
+                       ORDER BY id DESC
+                       LIMIT @limit OFFSET @offset";
+
+                MySqlCommand cmd = new MySqlCommand(sql, conn);
+                cmd.Parameters.AddWithValue("@limit", pageSize);
+                cmd.Parameters.AddWithValue("@offset", offset);
+
+                MySqlDataAdapter da = new MySqlDataAdapter(cmd);
+
+                DataTable dt = new DataTable();
+                da.Fill(dt);
+
+                dgvBangun.DataSource = dt;
+                dgvBangun.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+
+                lblHalaman.Text = "Halaman " + currentPage;
+
+                HitungStatistik();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
+            finally
+            {
+                conn.Close();
+            }
+        }
+
+        private void ResetForm()
+        {
+            idBangun = 0;
+
+            txtNama.Clear();
+            txtSisi.Clear();
+            txtPanjang.Clear();
+            txtLebar.Clear();
+            txtJari.Clear();
+            txtCari.Clear();
+
+            cmbTipe.SelectedIndex = -1;
+
+            txtNama.Focus();
+        }
+
+        private void HitungStatistik()
+        {
+            try
+            {
+                string sql = @"SELECT
+                    COUNT(*) jumlah,
+                    IFNULL(SUM(luas),0) totalLuas,
+                    IFNULL(SUM(keliling),0) totalKeliling
+                    FROM bangun_geometri";
+
+                MySqlCommand cmd = new MySqlCommand(sql, conn);
+
+                if (conn.State == ConnectionState.Closed)
+                    conn.Open();
+
+                MySqlDataReader rd = cmd.ExecuteReader();
+
+                if (rd.Read())
+                {
+                    lblTotalData.Text = "Total Data : " + rd["jumlah"].ToString();
+                    lblTotalLuas.Text = "Total Luas : " + rd["totalLuas"].ToString();
+                    lblTotalKeliling.Text = "Total Keliling : " + rd["totalKeliling"].ToString();
+                }
+
+                rd.Close();
+            }
+            catch
+            {
+
+            }
+        }
+
+        private double LuasBangun()
+        {
+            switch (cmbTipe.Text)
+            {
+                case "Persegi":
+                    double s = Convert.ToDouble(txtSisi.Text);
+                    return s * s;
+
+                case "Persegi Panjang":
+                    double p = Convert.ToDouble(txtPanjang.Text);
+                    double l = Convert.ToDouble(txtLebar.Text);
+                    return p * l;
+
+                case "Lingkaran":
+                    double r = Convert.ToDouble(txtJari.Text);
+                    return Math.PI * r * r;
+
+                default:
+                    return 0;
+            }
+        }
+
+        private double KelilingBangun()
+        {
+
+            switch (cmbTipe.Text)
+            {
+                case "Persegi":
+                    double s = Convert.ToDouble(txtSisi.Text);
+                    return 4 * s;
+
+                case "Persegi Panjang":
+                    double p = Convert.ToDouble(txtPanjang.Text);
+                    double l = Convert.ToDouble(txtLebar.Text);
+                    return 2 * (p + l);
+
+                case "Lingkaran":
+                    double r = Convert.ToDouble(txtJari.Text);
+                    return 2 * Math.PI * r;
+
+                default:
+                    return 0;
+            }
+            private bool ValidasiAngka(TextBox txt, string namaField)
+                {
+                     if (!string.IsNullOrWhiteSpace(txt.Text))
+                             {
+                          if (!double.TryParse(txt.Text, out _))
+                              {
+                                   MessageBox.Show(namaField + " harus berupa angka.");
+                                   txt.Focus();
+                                      return false;
+                              }
+                                 }
+
+                  return true;
+        }
+
+        private bool DataDipilih()
+        {
+            if (idBangun == 0)
+            {
+                MessageBox.Show("Silakan pilih data terlebih dahulu.");
+                return false;
+            }
+
+            return true;
+
+        }
+        private bool DataDipilih()
+        {
+            if (idBangun == 0)
+            {
+                MessageBox.Show("Silakan pilih data terlebih dahulu.");
+                return false;
+            }
+
+            return true;
+        }
+      
+
+        private void btnTambah_Click(object sender, EventArgs e)
+        {
+            if (txtNama.Text.Trim() == "")
+            {
+                MessageBox.Show("Nama bangun belum diisi.");
+                txtNama.Focus();
+                return;
+            }
+
+            if (cmbTipe.SelectedIndex == -1)
+            {
+                MessageBox.Show("Pilih tipe bangun.");
+                return;
+            }
+
+            if (!ValidasiAngka(txtSisi, "Sisi")) return;
+            if (!ValidasiAngka(txtPanjang, "Panjang")) return;
+            if (!ValidasiAngka(txtLebar, "Lebar")) return;
+            if (!ValidasiAngka(txtJari, "Jari-jari")) return;
+
+            try
+            {
+                conn.Open();
+
+                string sql = @"INSERT INTO bangun_geometri
+        (nama,tipe,sisi,panjang,lebar,jari,luas,keliling)
+        VALUES
+        (@nama,@tipe,@sisi,@panjang,@lebar,@jari,@luas,@keliling)";
+
+                MySqlCommand cmd = new MySqlCommand(sql, conn);
+
+                cmd.Parameters.AddWithValue("@nama", txtNama.Text);
+                cmd.Parameters.AddWithValue("@tipe", cmbTipe.Text);
+
+                cmd.Parameters.AddWithValue("@sisi",
+                    string.IsNullOrWhiteSpace(txtSisi.Text) ? 0 : Convert.ToDouble(txtSisi.Text));
+
+                cmd.Parameters.AddWithValue("@panjang",
+                    string.IsNullOrWhiteSpace(txtPanjang.Text) ? 0 : Convert.ToDouble(txtPanjang.Text));
+
+                cmd.Parameters.AddWithValue("@lebar",
+                    string.IsNullOrWhiteSpace(txtLebar.Text) ? 0 : Convert.ToDouble(txtLebar.Text));
+
+                cmd.Parameters.AddWithValue("@jari",
+                    string.IsNullOrWhiteSpace(txtJari.Text) ? 0 : Convert.ToDouble(txtJari.Text));
+
+                cmd.Parameters.AddWithValue("@luas", LuasBangun());
+                cmd.Parameters.AddWithValue("@keliling", KelilingBangun());
+
+                cmd.ExecuteNonQuery();
+
+                MessageBox.Show("Data berhasil ditambahkan.");
+
+                LoadData();
+                ResetForm();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
+            finally
+            {
+                conn.Close();
+            }
+        }
+
+        private void btnEdit_Click(object sender, EventArgs e)
+        {
+            if (MessageBox.Show(
+                      "Yakin ingin mengubah data ini?",
+                         "Konfirmasi",
+                          MessageBoxButtons.YesNo,
+                              MessageBoxIcon.Question) == DialogResult.No)
+            {
+                return;
+            }
+            if (!DataDipilih())
+                return;
+
+            if (!ValidasiAngka(txtSisi, "Sisi")) return;
+            if (!ValidasiAngka(txtPanjang, "Panjang")) return;
+            if (!ValidasiAngka(txtLebar, "Lebar")) return;
+            if (!ValidasiAngka(txtJari, "Jari-jari")) return;
+
+            try
+            {
+                conn.Open();
+
+                string sql = @"UPDATE bangun_geometri SET
+        nama=@nama,
+        tipe=@tipe,
+        sisi=@sisi,
+        panjang=@panjang,
+        lebar=@lebar,
+        jari=@jari,
+        luas=@luas,
+        keliling=@keliling
+        WHERE id=@id";
+
+                MySqlCommand cmd = new MySqlCommand(sql, conn);
+
+                cmd.Parameters.AddWithValue("@id", idBangun);
+                cmd.Parameters.AddWithValue("@nama", txtNama.Text);
+                cmd.Parameters.AddWithValue("@tipe", cmbTipe.Text);
+
+                cmd.Parameters.AddWithValue("@sisi",
+                    string.IsNullOrWhiteSpace(txtSisi.Text) ? 0 : Convert.ToDouble(txtSisi.Text));
+
+                cmd.Parameters.AddWithValue("@panjang",
+                    string.IsNullOrWhiteSpace(txtPanjang.Text) ? 0 : Convert.ToDouble(txtPanjang.Text));
+
+                cmd.Parameters.AddWithValue("@lebar",
+                    string.IsNullOrWhiteSpace(txtLebar.Text) ? 0 : Convert.ToDouble(txtLebar.Text));
+
+                cmd.Parameters.AddWithValue("@jari",
+                    string.IsNullOrWhiteSpace(txtJari.Text) ? 0 : Convert.ToDouble(txtJari.Text));
+
+                cmd.Parameters.AddWithValue("@luas", LuasBangun());
+                cmd.Parameters.AddWithValue("@keliling", KelilingBangun());
+
+                cmd.ExecuteNonQuery();
+
+                MessageBox.Show("Data berhasil diubah.");
+
+                LoadData();
+                ResetForm();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
+            finally
+            {
+                conn.Close();
+            }
+        }
+        private void HanyaAngka(object sender, KeyPressEventArgs e)
+        {
+            if (!char.IsControl(e.KeyChar) &&
+                !char.IsDigit(e.KeyChar) &&
+                e.KeyChar != '.')
+            {
+                e.Handled = true;
+            }
+
+            TextBox txt = sender as TextBox;
+
+            if (e.KeyChar == '.' && txt.Text.Contains("."))
+            {
+                e.Handled = true;
+            }
+        }
+
+        private void btnHapus_Click(object sender, EventArgs e)
+        {
+            if (!DataDipilih())
+                return;
+
+            if (MessageBox.Show("Yakin ingin menghapus data?",
+                "Konfirmasi",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question) == DialogResult.No)
+                return;
+
+            try
+            {
+                conn.Open();
+
+                string sql = "DELETE FROM bangun_geometri WHERE id=@id";
+
+                MySqlCommand cmd = new MySqlCommand(sql, conn);
+
+                cmd.Parameters.AddWithValue("@id", idBangun);
+
+                cmd.ExecuteNonQuery();
+
+                MessageBox.Show("Data berhasil dihapus.");
+
+                LoadData();
+                ResetForm();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
+            finally
+            {
+                conn.Close();
+            }
+        }
+
+        private void btnCari_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                conn.Open();
+
+                string sql = @"SELECT *
+                    FROM bangun_geometri
+                    WHERE nama LIKE @nama
+                    ORDER BY id DESC";
+
+                MySqlCommand cmd = new MySqlCommand(sql, conn);
+
+                cmd.Parameters.AddWithValue("@nama", "%" + txtCari.Text + "%");
+
+                MySqlDataAdapter da = new MySqlDataAdapter(cmd);
+
+                DataTable dt = new DataTable();
+
+                da.Fill(dt);
+
+                dgvBangun.DataSource = dt;
+
+                HitungStatistik();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
+            finally
+            {
+                conn.Close();
+            }
+        }
+
+        private void btnRefresh_Click(object sender, EventArgs e)
+        {
+            currentPage = 1;
+
+            lblHalaman.Text = "Halaman 1";
+
+            ResetForm();
+
+            LoadData();
+        }
+
+        private void btnSortNama_Click(object sender, EventArgs e)
+        {
+            DataTable dt = (DataTable)dgvBangun.DataSource;
+            dt.DefaultView.Sort = "nama ASC";
+        }
+
+        private void btnSortLuas_Click(object sender, EventArgs e)
+        {
+            DataTable dt = (DataTable)dgvBangun.DataSource;
+            dt.DefaultView.Sort = "luas DESC";
+        }
+
+        private void cbFilter_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            try
+            {
+                conn.Open();
+
+                string sql = "SELECT * FROM bangun_geometri";
+
+                if (cbFilter.Text != "Semua")
+                    sql += " WHERE tipe=@tipe";
+
+                sql += " ORDER BY id DESC";
+
+                MySqlCommand cmd = new MySqlCommand(sql, conn);
+
+                if (cbFilter.Text != "Semua")
+                    cmd.Parameters.AddWithValue("@tipe", cbFilter.Text);
+
+                MySqlDataAdapter da = new MySqlDataAdapter(cmd);
+
+                DataTable dt = new DataTable();
+
+                da.Fill(dt);
+
+                dgvBangun.DataSource = dt;
+
+                HitungStatistik();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
+            finally
+            {
+                conn.Close();
+            }
+        }
+
+        private void cbPageSize_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (cbPageSize.Text == "Semua")
+            {
+                pageSize = 1000;
+            }
+            else
+            {
+                pageSize = Convert.ToInt32(cbPageSize.Text);
+            }
+
+            currentPage = 1;
+            lblHalaman.Text = "Halaman 1";
+
+            LoadData();
+        }
+
+        private void btnNext_Click(object sender, EventArgs e)
+        {
+            currentPage++;
+
+            lblHalaman.Text = "Halaman " + currentPage;
+
+            LoadData();
+        }
+
+        private void btnPrev_Click(object sender, EventArgs e)
+        {
+            if (currentPage > 1)
+            {
+                currentPage--;
+
+                lblHalaman.Text = "Halaman " + currentPage;
+
+                LoadData();
+            }
+        }
+
+        private void dgvBangun_CellClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex < 0)
+                return;
+
+            DataGridViewRow row = dgvBangun.Rows[e.RowIndex];
+
+            idBangun = Convert.ToInt32(row.Cells["id"].Value);
+
+            txtNama.Text = row.Cells["nama"].Value.ToString();
+            cmbTipe.Text = row.Cells["tipe"].Value.ToString();
+            txtSisi.Text = row.Cells["sisi"].Value.ToString();
+            txtPanjang.Text = row.Cells["panjang"].Value.ToString();
+            txtLebar.Text = row.Cells["lebar"].Value.ToString();
+            txtJari.Text = row.Cells["jari"].Value.ToString();
+        }
+
+        private void cmbTipe_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            txtSisi.Enabled = false;
+            txtPanjang.Enabled = false;
+            txtLebar.Enabled = false;
+            txtJari.Enabled = false;
+
+            txtSisi.Clear();
+            txtPanjang.Clear();
+            txtLebar.Clear();
+            txtJari.Clear();
+
+            switch (cmbTipe.Text)
+            {
+                case "Persegi":
+                    txtSisi.Enabled = true;
+                    txtSisi.Focus();
+                    break;
+
+                case "Persegi Panjang":
+                    txtPanjang.Enabled = true;
+                    txtLebar.Enabled = true;
+                    txtPanjang.Focus();
+                    break;
+
+                case "Lingkaran":
+                    txtJari.Enabled = true;
+                    txtJari.Focus();
+                    break;
+            }
+        }
+        private void HitungOtomatis()
+        {
+            try
+            {
+                double luas = LuasBangun();
+                double keliling = KelilingBangun();
+
+                // Ganti dengan label yang sesuai jika Anda memiliki
+                // lblLuas dan lblKeliling.
+            }
+            catch
+            {
+
+            }
+        }
+        private void btnReset_Click(object sender, EventArgs e)
+        {
+            ResetForm();
+            LoadData();
+        }
+
+        private void lblFilter_Click(object sender, EventArgs e)
+        {
+            // Label click intentionally left empty. Designer hooked event; no action required.
+        }
+
+        private void lblPageSize_Click(object sender, EventArgs e)
+        {
+            // Label click intentionally left empty. Designer hooked event; no action required.
+        }
+
+        private void lblTotalData_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btnTambah_Click_1(object sender, EventArgs e)
+        {
+
+        }
+
+        private void cbFilter_SelectedIndexChanged_1(object sender, EventArgs e)
+        {
+
+        }
+
+        private void lblNama_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void cbPageSize_SelectedIndexChanged_1(object sender, EventArgs e)
+        {
+
+        }
+
+        private void txtPanjang_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+    }
+}
